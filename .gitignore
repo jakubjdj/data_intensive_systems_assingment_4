@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+artifacts/
+
+# Assignment instructions stay local (including the original misspelled filename).
+assingment.txt
+assignment.txt
+assignemnt.txt
+
+# Local credentials and tool state.
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
