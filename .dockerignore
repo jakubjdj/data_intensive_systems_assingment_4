@@ -1,0 +1,13 @@
+.git
+.venv
+__pycache__
+artifacts
+*.png
+assingment.txt
+assignment.txt
+assignemnt.txt
+.env
+.env.*
+.aws
+.codex
+.agents

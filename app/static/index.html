@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <title>The Merchant’s Ledger · Archives & trade</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/tavern.css">
+  <link rel="stylesheet" href="/static/ledger-controls.css">
+  <script src="/static/app.js" defer></script>
+  <script src="/static/ledger-controls.js" defer></script>
+</head>
+<body>
+<div class="tavern-scene" aria-hidden="true"><div class="candlelight"></div><div class="motes"><i></i><i></i><i></i><i></i><i></i></div></div>
+<header class="tavern-sign">
+  <div class="sign-chain chain-left"></div><div class="sign-chain chain-right"></div>
+  <a class="brand" href="/" aria-label="The Merchant's Ledger home"><span class="brand-icon" aria-hidden="true">✦</span><span><small>TALES OF TRADE & TREASURE</small><strong>The Merchant’s Ledger</strong><span class="sign-caption">Pull up a chair. There’s bookkeeping to be done.</span></span><span class="brand-icon" aria-hidden="true">✦</span></a>
+</header>
+<main>
+  <div class="content">
+  <nav class="book-tabs" aria-label="Main navigation">
+    <button class="nav-item active" data-view="ledger"><span>▤</span> Transaction ledger</button>
+    <button class="nav-item" data-view="archives"><span>▥</span> Examine archives</button>
+    <button class="nav-item" data-view="courier"><span>✉</span> Courier’s log <span id="pending-badge" class="nav-count" hidden>0</span></button>
+  </nav>
+  <header class="topbar"><div><span class="breadcrumb">The merchant’s book</span><span class="slash">/</span><span id="breadcrumb">Transaction ledger</span></div><div class="topbar-right"><span class="open-mark">✦</span> By ink & candlelight</div></header>
+    <div id="connection-banner" class="notice" role="status" hidden></div>
+    <section id="view-ledger" class="view">
+      <div class="page-heading"><div><p class="eyebrow">THE BOOKKEEPER’S COMPANION</p><span class="book-flourish" aria-hidden="true">✧ ❧ ✧</span><h1>The transaction ledger<span class="title-dot">.</span></h1><p class="subtitle">A faithful account of goods traded, coin earned, and promises kept.</p></div><div class="date-stamp"><span>THE TRADE YEARS</span><strong>2022 — 2025</strong><small>From the original sales records</small></div></div>
+      <div class="stats">
+        <article class="stat"><div class="stat-top"><span>Unique transactions</span><span class="stat-icon">▤</span></div><strong id="stat-total">—</strong><p>One entry per transaction ID</p></article>
+        <article class="stat"><div class="stat-top"><span>Royal Archive</span><span class="pill sql">SQL</span></div><strong id="stat-sql">—</strong><p><span id="stat-sql-only">—</span> exclusive · plus shared entries</p></article>
+        <article class="stat"><div class="stat-top"><span>Guild Records</span><span class="pill mongo">MongoDB</span></div><strong id="stat-mongo">—</strong><p><span id="stat-mongo-only">—</span> exclusive · plus shared entries</p></article>
+        <article class="stat stat-shared"><div class="stat-top"><span>In both archives</span><span class="stat-icon">⚭</span></div><strong id="stat-shared">—</strong><p>Connected by the archive courier</p></article>
+      </div>
+      <section class="ledger-card">
+        <div class="card-heading"><div><h2>Trade records <span class="subtle-tag">THE MASTER BOOK</span></h2><p>Search the shelves, inspect an entry, or amend a record.</p></div><div class="action-row"><button class="button quiet" id="open-columns">Columns</button><button class="button quiet" id="refresh">↻ Refresh</button></div></div>
+        <div class="filter-row"><div class="archive-tabs" role="group" aria-label="Database source"><button data-source="all" class="selected">All records</button><button data-source="sql">Royal Archive <small>SQL</small></button><button data-source="mongo">Guild Records <small>MongoDB</small></button></div><span class="dedup-note">⚭ Shared entries appear once</span></div>
+        <form id="search-form" class="search-row"><label class="search-input"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search transaction, customer, product, or place…" aria-label="Search transactions"><kbd>/</kbd></label><label class="sr-only" for="year">Year</label><select id="year"><option value="">All years</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option></select><label class="sr-only" for="category">Category</label><select id="category"><option value="">All categories</option><option>Appliances</option><option>Electronics</option><option>Furniture</option><option>Office Supplies</option></select><label class="sr-only" for="group">Storage group</label><select id="group"><option value="">Any placement</option><option value="sql">SQL only</option><option value="mongo">MongoDB only</option><option value="both">Shared in both</option></select></form>
+        <details class="attribute-filters" id="attribute-filters"><summary>Filter any attribute <span id="filter-count"></span></summary><p class="filter-help">Match all conditions below, together with the search and quick filters above. Text ignores capitalization; empty values have their own filter.</p><div id="filter-rows"></div><div class="filter-actions"><button class="button quiet" id="add-filter" type="button">Add condition</button><span class="filter-error" id="filter-error" role="alert"></span><button class="button quiet" id="clear-filters" type="button">Clear conditions</button><button class="button primary" id="apply-filters" type="button">Apply filters</button></div></details>
+        <div class="sort-controls"><label for="sort-field">Order by</label><select id="sort-field" aria-label="Sort attribute"><option value="Transaction_ID">Transaction ID</option></select><button class="button quiet" id="sort-direction" type="button" aria-label="Change sort direction">Ascending</button><span class="sort-help">Or select a column heading</span></div>
+        <div id="results-warning" class="inline-warning" hidden></div>
+        <div class="table-scroll"><table class="records-table"><thead id="records-head"></thead><tbody id="records-body"><tr><td colspan="6" class="empty">Opening the ledger…</td></tr></tbody></table></div>
+        <footer class="table-footer"><span id="result-count" aria-live="polite">Awaiting archive connection</span><div class="pagination"><button id="previous" aria-label="Previous page">‹</button><span id="page-label">Page 1</span><button id="next" aria-label="Next page">›</button></div></footer>
+      </section>
+      <div class="ledger-footnote"><div class="wax-seal" aria-hidden="true">M</div><p><strong>One trade. Two trusted archives.</strong><br>Shared entries keep the same ID. Our courier carries amendments between the books.</p><div class="book-connections"><span class="connection"><span id="sql-dot" class="dot"></span> Royal Archive <small>SQL</small></span><span class="connection"><span id="mongo-dot" class="dot"></span> Guild Records <small>MONGO</small></span></div><button class="text-button" data-view="courier">Visit the courier’s desk</button></div>
+    </section>
+    <section id="view-archives" class="view" hidden><div class="page-heading"><div><p class="eyebrow">BEHIND THE COUNTER</p><h1>Examine the archives<span class="title-dot">.</span></h1><p class="subtitle">Real tables, real documents. Look inside either database.</p></div></div><div id="archive-overview" class="archive-grid"></div><section class="ledger-card import-card"><h2>The original manifest</h2><div id="import-report">Waiting for the import report…</div></section><section class="ledger-card import-card"><h2>Inspect the contents</h2><p>Browse each database independently, then open a record to see all 36 fields and compare both copies.</p><div class="action-row"><button class="button primary" data-browse="sql">Browse PostgreSQL records</button><button class="button" data-browse="mongo">Browse MongoDB documents</button><a class="button quiet" href="/docs" target="_blank" rel="noopener">API explorer</a></div></section></section>
+    <section id="view-courier" class="view" hidden><div class="page-heading"><div><p class="eyebrow">MESSAGES BETWEEN THE ARCHIVES</p><h1>The courier’s log<span class="title-dot">.</span></h1><p class="subtitle">A lasting paper trail of every amendment and delivery.</p></div></div><section class="courier-desk"><div class="archive-emblem"><span>▥</span><strong>Royal Archive</strong><small>PostgreSQL · SQL</small></div><div class="courier-route" id="courier-route"><div class="route-line"></div><span class="courier-token">✉</span><p id="courier-state">Courier on duty</p></div><div class="archive-emblem"><span>❧</span><strong>Guild Records</strong><small>MongoDB · documents</small></div></section><div class="courier-toolbar"><p id="courier-description">Shared amendments are delivered automatically every two seconds.</p><div class="action-row"><button class="button" id="toggle-courier">Pause courier</button><button class="button primary" id="retry-courier">Retry deliveries</button></div></div><div id="log-errors" class="inline-warning" hidden></div><div id="event-list" class="event-list"><div class="empty">No amendments yet. Your first edit starts the story.</div></div></section>
+    <footer class="page-footer"><span>THE MERCHANT’S LEDGER</span><span>Good books. Honest trade.</span><span>PostgreSQL + MongoDB</span></footer>
+  </div>
+</main>
+<dialog id="record-dialog"><div class="dialog-header"><div><p class="eyebrow">AN ENTRY FROM THE LEDGER</p><h2 id="detail-title">Transaction</h2></div><button class="icon-button" id="close-dialog" aria-label="Close inspector">×</button></div><div id="detail-content"></div></dialog>
+<dialog id="columns-dialog" aria-labelledby="columns-title"><div class="dialog-header"><div><p class="eyebrow">ARRANGE YOUR LEDGER</p><h2 id="columns-title">Choose columns</h2></div><button class="icon-button" id="close-columns" aria-label="Close columns">×</button></div><div class="columns-content"><p>Choose any transaction attributes to show. Move selected columns earlier or later to arrange them. These preferences stay in this browser.</p><h3>Selected columns, in display order</h3><div id="selected-columns"></div><label class="column-search" for="column-search">Find an attribute<input id="column-search" type="text" placeholder="Name, payment, profit…"></label><div id="available-columns" class="available-columns"></div><div class="columns-footer"><button class="button quiet" id="reset-columns">Restore default columns</button><span id="columns-error" class="filter-error" role="alert"></span><button class="button primary" id="apply-columns">Apply columns</button></div></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
